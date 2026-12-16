@@ -21,6 +21,8 @@ Every file says at the top whether the author has run it in his own lab:
 
 The book recommends the setup the author has tested: VMware Workstation Pro on a Windows host, a Windows lab machine and a Linux analysis machine. For other hypervisors, see your vendor's documentation for the equivalent setting.
 
+Each chapter folder's README lists the versions the author tested with. These tools change often, and a newer version can rename an option, change what a command prints, or add detection rules. If something does not work as the book says, first follow the steps exactly as written, in the book's order, with the same versions where you can still get them, and read that folder's README. If it still fails, report it through Packt's errata page (see below).
+
 ## Licence
 
 The files in this repository are released under the MIT License. See `LICENSE`.
