@@ -1,6 +1,8 @@
 # Chapter 2, Building It: install Sysmon from the Sysinternals download with a public configuration.
-# Status: TESTED by the author on 2026-12-13 (VMware Workstation Pro 25H2u1, Windows 10 Home 22H2, build 19045.6466,
-#         Sysmon 15.22 with sysmon-modular's sysmonconfig.xml).
+# Status: TESTED by the author on 2026-12-15 (VMware Workstation Pro 25H2u1, Windows 11 Enterprise Evaluation 26H2,
+#         build 26300.9457, Sysmon 15.31) and on 2026-12-13 (Windows 10 Home 22H2, build 19045.6466, Sysmon 15.22),
+#         both with sysmon-modular's sysmonconfig.xml.
+#         The administrator-window check was added during the 2026-12-15 run; a run in a normal window stops with its message.
 #         Mirrors the Chapter 2 final text (2026-11-08).
 # If PowerShell says that running scripts is disabled on this system, run this first in the same window:
 #     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
@@ -13,6 +15,14 @@ param(
     # Your configuration file's own name.
     [string]$Config = "sysmonconfig.xml"
 )
+
+# Helper, not in the book: this script needs an administrator window. In a normal window, commands fail with
+# "A required privilege is not held by the client" or "Access is denied", and the Security log cannot be read.
+$principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Error "This is not an administrator window. Close it, right-click Windows PowerShell, choose Run as administrator, and run the script again."
+    exit 1
+}
 
 if (-not (Test-Path $Config)) {
     Write-Error ("Configuration file '$Config' not found in this folder. Put your configuration file here, " +

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Chapter 2, Your First Practice Loop: run Hayabusa on the copies in ~/case.
-# Status: TESTED by the author on 2026-12-13 (Kali 2026.3, Hayabusa 4.3.1). Mirrors the Chapter 2 final text (2026-11-09).
+# Status: TESTED by the author on 2026-12-15 and 2026-12-13 (Kali 2026.3, Hayabusa 4.3.1). Mirrors the Chapter 2 final text (2026-11-09).
 #
 # Usage: ./08-run-hayabusa.sh loop1        (give every run a new name: loop2, samples, ...)
 #        ./08-run-hayabusa.sh samples ~/samples/hayabusa-sample-evtx-main   (second run, on the sample logs)

@@ -1,13 +1,23 @@
 # Chapter 2, box "PROVE IT BEFORE YOU SNAPSHOT IT": prove the settings work before you take the clean snapshot.
-# Status: TESTED by the author on 2026-12-13 (VMware Workstation Pro 25H2u1, Windows 10 Home 22H2, build 19045.6466).
+# Status: TESTED by the author on 2026-12-15 (VMware Workstation Pro 25H2u1, Windows 11 Enterprise Evaluation 26H2,
+#         build 26300.9457) and on 2026-12-13 (Windows 10 Home 22H2, build 19045.6466, with the reg add route).
+#         The administrator-window check was added during the 2026-12-15 run; a run in a normal window stops with its message.
 #         Mirrors the Chapter 2 final text (2026-11-08).
-#         The leftover check at the end was added after that run: syntax-checked, not yet run.
+#         The gateway and leftover checks ran on 2026-12-15: both OK.
 # If PowerShell says that running scripts is disabled on this system, run this first in the same window:
 #     Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 # PowerShell asks you to confirm: type Y and press Enter. The default answer is N, which leaves scripts blocked.
 # Run from an administrator PowerShell prompt on the Windows LAB machine, AFTER you have removed the NAT adapter,
 # connected the guest-only network and set the static address.
 # The test entries (LabTest, the 4104) stay in the logs, so you will see them again in your first practice loop.
+
+# Helper, not in the book: this script needs an administrator window. In a normal window, commands fail with
+# "A required privilege is not held by the client" or "Access is denied", and the Security log cannot be read.
+$principal = New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())
+if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+    Write-Error "This is not an administrator window. Close it, right-click Windows PowerShell, choose Run as administrator, and run the script again."
+    exit 1
+}
 
 Write-Host "1. Audit policy: Process Creation and Other Object Access Events should show Success." -ForegroundColor Cyan
 auditpol /get /category:*

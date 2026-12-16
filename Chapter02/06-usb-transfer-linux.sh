@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Chapter 2, Your First Practice Loop: bring the exports into the Linux analysis machine, read-only.
-# Status: TESTED by the author on 2026-12-13 (Kali 2026.3 on VMware Workstation Pro 25H2u1).
+# Status: TESTED by the author on 2026-12-15 and 2026-12-13 (Kali 2026.3 on VMware Workstation Pro 25H2u1).
 #         Mirrors the Chapter 2 final text (2026-11-08).
-#         The ~/case check was added after that run: syntax-checked, not yet run.
+#         On 2026-12-15 the already-mounted check stopped a read-write mount, as designed, and the ~/case check ran on an empty ~/case.
 # Method (the author's): clean USB stick, hypervisor USB passthrough, read-only mount, copy to the working disk,
 # check the SHA-256 values against the ones from the target, unmount, pull the stick out, work only on the copies.
 #
@@ -15,7 +15,8 @@
 # Read-only has to come before any writable mount. Do not click the stick's icon on the desktop or in the file manager.
 # In a real case, a hardware write blocker is what guarantees that nothing writes to the stick itself.
 #
-# Usage: find the stick's partition with lsblk, then run:
+# Usage: find the stick's partition with lsblk. Its MOUNTPOINTS column must be empty; if it is not, unmount it first,
+# for example: udisksctl unmount -b /dev/sdb1. A single click on the stick in the file manager mounts it read-write. Then run:
 #     ./06-usb-transfer-linux.sh /dev/sdb1
 set -euo pipefail
 

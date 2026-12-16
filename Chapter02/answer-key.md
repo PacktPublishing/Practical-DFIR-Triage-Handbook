@@ -2,7 +2,7 @@
 
 **Read this only after you have written your own notes and turned the paper over.**
 
-Status: tested in the author's lab on 2026-12-13 (Windows 10 Home 22H2 target, Sysmon 15.22, Hayabusa 4.3.1 with that day's rules): all four planted actions showed under the rule names and levels below. The event IDs and defaults were checked against Microsoft's documentation, and the technique IDs against MITRE ATT&CK v20.1, on 2026-11-08.
+Status: tested in the author's lab on 2026-12-15 (Windows 11 Enterprise Evaluation 26H2 target, Sysmon 15.31, Hayabusa 4.3.1 with the rules downloaded on 2026-12-13) and on 2026-12-13 (Windows 10 Home 22H2, Sysmon 15.22): all four planted actions showed under the rule names and levels below. The event IDs and defaults were checked against Microsoft's documentation, and the technique IDs against MITRE ATT&CK v20.1, on 2026-11-08.
 
 | What you did | ATT&CK technique | Where it should show up | If it is missing, check |
 |---|---|---|---|
@@ -17,11 +17,16 @@ Status: tested in the author's lab on 2026-12-13 (Windows 10 Home 22H2 target, S
 - The scheduled task shows as **Task Created**, an informational-level rule (Sec_4698_Info_TaskCreated).
 - The new user shows as **Local User Account Created**, a low-level rule (Sec_4720_Info_AcctCreated_UsrAcctCreated).
 
+- With `-p verbose`, the CSV also shows the ATT&CK tags. In the author's run on Windows 11 the four actions carried T1053.005 (the task), T1136.001 (the user), T1543.003 (the service) and T1059.001 (the encoded PowerShell); the whoami inside it adds Local Accounts Discovery (T1033, T1087.001). No rule tagged T1027.010: that mapping in the table above is the book's, because the command was base64-encoded.
+
 ## Things you will see that are not on the paper
 The checks you ran before the clean snapshot are inside every export, so expect these, all older than the time on your paper:
 - `LabTest`: a scheduled task created and deleted (4698 and its 4688).
 - A 4104 for `Write-Output LabTest`.
 - The Sysmon install (System 7045 for the Sysmon service and driver) and the audit policy changes from the build.
+
+- The new user's 4720 carries the time you pressed Enter after typing the password, so it can come several seconds after the other planted events.
+- More than one computer name: the names Windows setup gave the machine before you renamed it.
 
 If your timeline mixes these up with the planted activity, check the times against your paper. That is the real lesson: in a real case nobody hands you the build history.
 
