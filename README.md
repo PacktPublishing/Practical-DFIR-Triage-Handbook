@@ -9,7 +9,7 @@ This is the companion repository for *Practical DFIR Triage Handbook* by Marino 
 
 ## Before you run anything
 
-- **Lab only.** The scripts change system settings, and they create users, scheduled tasks and services. Run them only on the lab machines you build in Chapter 2. Never run them on a production system or on your everyday computer.
+- **Lab only.** This applies to every chapter folder. Many of the scripts change system settings, and some create users, scheduled tasks or services so that you have activity to find. Each folder's README says what its scripts change. Run them only in the book's lab: the machines you build in Chapter 2, and any machine a later chapter adds to it. Never run them on a production system or on your everyday computer.
 - **No real data, no live malware.** Everything here is synthetic. Public datasets are linked, not copied, because their licences differ.
 - **Read the chapter first.** Each folder follows its chapter, in the chapter's order. The book explains why each step is there.
 
